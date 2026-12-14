@@ -4,122 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)">
 <title>Privacy policy | Posolog</title>
-<meta name="description" content="How Posolog handles your information: on your devices and in your own Google Drive, with no servers, no ads and no analytics.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b7a6b'/%3E%3Cg transform='rotate(-45 20 20)' fill='%23fff'%3E%3Cpath d='M14 14h6v12h-6a6 6 0 0 1 0-12z'/%3E%3Cpath d='M20 14h6a6 6 0 0 1 0 12h-6z' fill-opacity='.55'/%3E%3C/g%3E%3C/svg%3E">
-<style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1b2330;--muted:#5a6474;--accent:#0b7a6b;--on-accent:#fff;--soft:#e4f3f0;--border:#e1e5ea;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1217;--card:#161c23;--text:#e6e9ef;--muted:#9ba5b3;--accent:#4cc9b0;--on-accent:#0e1217;--soft:#15302b;--border:#27303a}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--accent);text-underline-offset:2px;overflow-wrap:anywhere}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:24px 0 0}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:19px}
-.logo{width:36px;height:36px;flex:none}
-h1{font-size:clamp(30px,7vw,44px);line-height:1.15;letter-spacing:-.02em;margin:40px 0 8px}
-h2{font-size:21px;line-height:1.3;margin:40px 0 10px}
-p{margin:0 0 14px}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:0 0 6px}
-.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:24px 0 0}
-.card p{margin:0}
-footer{margin:64px 0 0;padding:20px 0 36px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
-footer p{margin:0 0 6px}
-footer a{color:var(--muted)}
-</style>
+<meta name="description" content="How Posolog handles your information: on your devices and in the sync folder you choose, with no servers, no ads and no analytics.">
+<link rel="canonical" href="https://ychk99.github.io/posolog/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Posolog">
+<meta property="og:title" content="Posolog privacy policy">
+<meta property="og:description" content="Your information is on your devices and in the sync folder you choose. No servers, no ads, no analytics.">
+<meta property="og:url" content="https://ychk99.github.io/posolog/privacy/">
+<meta property="og:image" content="https://ychk99.github.io/assets/posolog-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Posolog: your medications, organised">
+<link rel="icon" href="../../assets/posolog-icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-<a class="brand" href="../"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><g transform="rotate(-45 20 20)" fill="var(--on-accent)"><path d="M14 14h6v12h-6a6 6 0 0 1 0-12z"/><path d="M20 14h6a6 6 0 0 1 0 12h-6z" fill-opacity=".55"/></g></svg>Posolog</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Posolog home"><svg class="app-icon" viewBox="18 18 72 72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" rx="18" fill="#00796b"/><g transform="rotate(-45 54 54)"><path d="M37 43h17v22H37a11 11 0 0 1 0-22z" fill="#fff"/><path d="M54 43h17a11 11 0 0 1 0 22H54z" fill="#b2dfdb"/></g></svg>Posolog</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#features">Features</a></li>
+        <li class="opt"><a href="../#watch">Watch</a></li>
+        <li><a href="./" aria-current="page">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main>
-<h1>Privacy policy</h1>
-<p class="muted">Last updated: 13 December 2026</p>
-<p>This policy explains how Posolog, the medication tracker for Android phones, tablets and Wear OS watches made by ychk (&ldquo;we&rdquo;, &ldquo;us&rdquo;), handles your information.</p>
-<div class="card"><p><strong>In short:</strong> your information is on your devices and, if you turn on sync, in the sync folder you choose: your own Google Drive, a folder of your own, or your own server. We have no servers, we never receive your information, and we never sell or share it. Posolog has no ads and no analytics.</p></div>
 
-<h2>Information Posolog handles</h2>
-<p>Posolog handles only the information you choose to enter:</p>
-<ul>
-<li>your medications and their schedules;</li>
-<li>the doses you take, skip or miss, with any notes you add;</li>
-<li>the stock left in each box, including the batch number and expiry date read from the box;</li>
-<li>your prescriptions, with any photos or PDF files you add to them;</li>
-<li>your health log: measurements and journal entries;</li>
-<li>your appointments, and the doctors, pharmacies and other contacts you add;</li>
-<li>the profiles of the people and pets you manage, with the details you choose to add, such as year of birth, allergies, conditions, blood type and emergency contacts;</li>
-<li>if you use the PrEP and sexual health section: your PrEP sessions and doses, your sex log (the date and time, and any partner, place or notes you add), your check-ups with their test results and lab reports, and your doxyPEP doses.</li>
-</ul>
-<p>When you connect Google Drive, Posolog also keeps the address and name of your Google account on your device, to show which account is connected. Each sync file contains the name of the device that wrote it, so that you can tell your devices apart.</p>
-<p>Posolog uses this information only to provide its features to you: reminders, your dose history, stock tracking, exports and sync between your devices.</p>
+<main id="main">
+  <div class="wrap doc-head">
+    <h1>Privacy policy</h1>
+    <p class="meta">Last updated: 14 December 2026</p>
+    <p class="intro">This policy explains how Posolog, the medication reminder app for Android phones, tablets and Wear&nbsp;OS watches made by Y’s ideas (“we”, “us”), handles your information.</p>
+    <div class="summary" id="summary">
+      <h2>In short</h2>
+      <ul class="ticks">
+        <li>Your information is on your devices and, if you turn on sync, in the sync folder you choose: your own Google Drive, a folder of your own or your own server.</li>
+        <li>We have no servers and we never receive your information.</li>
+        <li>We never sell or share your information.</li>
+        <li>Posolog has no ads, no analytics and no tracking.</li>
+        <li>You can delete everything from the app at any time.</li>
+      </ul>
+    </div>
+  </div>
 
-<h2>Where your information is kept</h2>
-<p><strong>On your devices.</strong> Posolog stores your information on each phone and tablet where you use it. If you use the Posolog watch app, your phone sends it the doses to come, so that your watch can show them.</p>
-<p><strong>In the sync folder you choose, if you turn on sync.</strong> To keep your devices up to date with each other, Posolog saves sync files in a folder named &ldquo;Posolog&rdquo; in one of these places, which you choose:</p>
-<ul>
-<li>your own Google Drive. These files are part of your Google account and are covered by <a href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</a>;</li>
-<li>a folder you pick on your device or in a cloud drive app (such as Dropbox, OneDrive or Nextcloud). That app&rsquo;s own privacy policy then applies;</li>
-<li>your own WebDAV server. Posolog connects to it only over an encrypted (https) connection.</li>
-</ul>
-<p><strong>Nowhere else.</strong> Posolog has no servers. Your information is never sent to us or to anyone else.</p>
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#information">Information Posolog handles</a></li>
+          <li><a href="#where">Where your information is kept</a></li>
+          <li><a href="#google-drive">Access to your Google Drive</a></li>
+          <li><a href="#encryption">Encryption with a passphrase</a></li>
+          <li><a href="#camera">Camera, drug database and notifications</a></li>
+          <li><a href="#files">Exports, backups and shared plans</a></li>
+          <li><a href="#dont">What we don’t do</a></li>
+          <li><a href="#delete">Deleting your information</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </details>
+      <div class="toc-desktop">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#information">Information Posolog handles</a></li>
+          <li><a href="#where">Where your information is kept</a></li>
+          <li><a href="#google-drive">Access to your Google Drive</a></li>
+          <li><a href="#encryption">Encryption with a passphrase</a></li>
+          <li><a href="#camera">Camera, drug database and notifications</a></li>
+          <li><a href="#files">Exports, backups and shared plans</a></li>
+          <li><a href="#dont">What we don’t do</a></li>
+          <li><a href="#delete">Deleting your information</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </div>
+    </nav>
 
-<h2>Access to your Google Drive</h2>
-<p>When you connect Google Drive, Posolog asks only for Google&rsquo;s most limited Drive permission, which Google describes as &ldquo;See, edit, create, and delete only the specific Google Drive files you use with this app&rdquo;. With it, Posolog can see and change only the files it created itself. It cannot see, open or change any other file in your Google Drive.</p>
-<p>Posolog uses this access only to save and read its own sync files, so that your devices share the same information.</p>
-<p>Posolog&rsquo;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <div class="doc-body">
+      <section id="information" aria-labelledby="h-information">
+        <h2 id="h-information">Information Posolog handles</h2>
+        <p>Posolog handles only the information you choose to enter:</p>
+        <ul>
+          <li>your medicines and their schedules, with the instructions and notes you add;</li>
+          <li>the doses you take, skip or miss, with any reasons and notes you add;</li>
+          <li>your plans, with their steps, limits and notes, including what to do when a dose is missed, and the courses you start;</li>
+          <li>the events your plans follow, which you name yourself (for example a trip, a treatment session or sex), with their date and time and, if you choose to add them, their end, where they took place, who else took part and notes;</li>
+          <li>your check-ups, with their test results, notes and lab reports;</li>
+          <li>the stock in each box, including the batch number, expiry date and serial number read from the box, and where you keep it;</li>
+          <li>your prescriptions and each time they are dispensed, with any photos or PDF files you add to them;</li>
+          <li>your health log: measurements and journal entries;</li>
+          <li>your appointments, with the questions you note for them, and the doctors, pharmacies and other contacts you add;</li>
+          <li>the profiles of the people and pets you manage, with the details you choose to add, such as year of birth, allergies, conditions, blood type and emergency contacts;</li>
+          <li>your settings, such as your reminder times and units.</li>
+        </ul>
+        <p>Some of this information, such as your medicines, your events and your test results, can reveal details about your health or your sex life. Posolog handles all of it in the same way, as this policy describes.</p>
+        <p>When you connect Google Drive, Posolog also keeps the address and name of your Google account on your device, to show which account is connected. Each sync file contains the name of the device that wrote it, so that you can tell your devices apart.</p>
+        <p>Posolog uses this information only to provide its features to you: reminders, your dose history, plans, stock tracking, reports and exports, and sync between your devices.</p>
+      </section>
 
-<h2>Encryption with a passphrase</h2>
-<p>You can choose to encrypt your sync files and backups with a passphrase. With encryption on, your sync files can be read only by Posolog on devices where you have entered your passphrase. Without a passphrase, sync files are compressed but not encrypted, and they are protected by the security of the place where you keep them. We never see your passphrase and cannot recover it, so keep it somewhere safe.</p>
+      <section id="where" aria-labelledby="h-where">
+        <h2 id="h-where">Where your information is kept</h2>
+        <h3>On your devices</h3>
+        <p>Posolog stores your information on each phone and tablet where you use it. If you use the Posolog watch app, your phone sends it your upcoming doses so that your watch can show them, and your watch sends back the doses you mark on it.</p>
+        <p>Android’s own cloud backup and device-to-device transfer do not include Posolog’s information. To move it to a new device, use sync or a Posolog backup file.</p>
+        <h3>In the sync folder you choose, if you turn on sync</h3>
+        <p>To keep your devices up to date with each other, Posolog saves sync files in a folder named “Posolog” in one of these places, which you choose:</p>
+        <ul>
+          <li>your own Google Drive. These files are part of your Google account and are covered by <a href="https://policies.google.com/privacy">Google’s privacy policy</a>;</li>
+          <li>a folder you pick on your device or in a cloud drive app (such as Dropbox, OneDrive or Nextcloud). That app’s own privacy policy then applies;</li>
+          <li>your own WebDAV server. Posolog connects to it only over an encrypted (https) connection.</li>
+        </ul>
+        <h3>Nowhere else</h3>
+        <p>Posolog has no servers. Your information is never sent to us or to anyone else.</p>
+      </section>
 
-<h2>Camera, drug database and notifications</h2>
-<ul>
-<li><strong>Camera:</strong> when you scan a medicine box, Posolog reads the code from the camera image on your device. The image is not saved or sent anywhere.</li>
-<li><strong>Drug database:</strong> if you choose to update the French drug database, Posolog downloads it from the public website base-donnees-publique.medicaments.gouv.fr. None of your information is sent.</li>
-<li><strong>Notifications:</strong> reminders can show medicine names on your lock screen and on your watch. You can hide the names in Reminder settings, and PrEP reminders can use neutral wording.</li>
-</ul>
+      <section id="google-drive" aria-labelledby="h-google-drive">
+        <h2 id="h-google-drive">Access to your Google Drive</h2>
+        <p>When you connect Google Drive, Posolog asks only for Google’s most limited Drive permission, which Google describes as <span class="quote">“See, edit, create, and delete only the specific Google Drive files you use with this app”</span>. With it, Posolog can see and change only the files it created itself. It cannot see, open or change any other file in your Google Drive.</p>
+        <p>Posolog uses this access only for its own sync files: it saves and reads them so that your devices share the same information, and it moves them to your Drive trash if you ask it to when you delete your data.</p>
+        <p class="card">Posolog’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      </section>
 
-<h2>What we don&rsquo;t do</h2>
-<ul>
-<li><strong>No servers:</strong> we never receive, store or see your information.</li>
-<li><strong>No ads.</strong></li>
-<li><strong>No analytics and no tracking.</strong></li>
-<li><strong>No third parties:</strong> Posolog shares your information with no one. Your sync files go only to the sync folder you choose.</li>
-<li><strong>No selling or sharing:</strong> we never sell, rent or share your information.</li>
-</ul>
+      <section id="encryption" aria-labelledby="h-encryption">
+        <h2 id="h-encryption">Encryption with a passphrase</h2>
+        <p>You can choose to encrypt your sync files and backups with a passphrase. With encryption on, your sync files can be read only by Posolog on devices where you have entered your passphrase. Without a passphrase, sync files are compressed but not encrypted, and they are protected by the security of the place where you keep them.</p>
+        <p>We never see your passphrase and cannot recover it, so keep it somewhere safe.</p>
+      </section>
 
-<h2>Exports</h2>
-<p>When you export your information, Posolog creates the file and you choose where to save or send it. Posolog does not send exports anywhere on its own.</p>
+      <section id="camera" aria-labelledby="h-camera">
+        <h2 id="h-camera">Camera, drug database and notifications</h2>
+        <ul>
+          <li><strong>Camera:</strong> when you scan a medicine box, Posolog reads the code from the camera image on your device. The image is not saved or sent anywhere. The same applies when you scan the code from a photo you pick.</li>
+          <li><strong>Drug database:</strong> Posolog includes the French public drug database and uses it on your device to find medicine names. If you choose to update it, Posolog downloads it from the public website base-donnees-publique.medicaments.gouv.fr. None of your information is sent.</li>
+          <li><strong>Notifications and widget:</strong> reminders can show medicine names on your lock screen and on your watch, and the home screen widget shows your next doses. You can hide the names in Reminder settings, and each plan can use discreet reminders, which show a neutral text instead.</li>
+        </ul>
+      </section>
 
-<h2>Deleting your information</h2>
-<p>You can delete everything at any time:</p>
-<ol>
-<li><strong>In the app:</strong> go to More &gt; Delete all data. This deletes everything Posolog keeps on that device and, if you choose, the sync files in your sync folder. Do this on each of your devices, since each one keeps its own copy.</li>
-<li><strong>On your devices:</strong> uninstalling Posolog from a phone, tablet or watch also deletes everything Posolog stored on that device.</li>
-<li><strong>In Google Drive:</strong> delete the &ldquo;Posolog&rdquo; folder from your Google Drive. Deleted files go to your Drive trash, which Google empties after 30 days; empty it yourself to remove them right away.</li>
-<li><strong>Posolog&rsquo;s access to your Google account:</strong> go to <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> (or Google Account &gt; Security &gt; Third-party connections), choose Posolog and remove its access.</li>
-</ol>
-<p>We hold no copy of your information, so there is nothing for us to delete on our side.</p>
+      <section id="files" aria-labelledby="h-files">
+        <h2 id="h-files">Exports, backups and shared plans</h2>
+        <p>When you export your information, save a backup or share a plan, Posolog creates the file and you choose where to save or send it. Posolog does not send these files anywhere on its own. You can encrypt a backup with a passphrase.</p>
+        <p>A shared plan holds its steps, limits, notes and check-ups, and the name of the medicine. It never holds your doses, your events or your profile.</p>
+        <p>When you import a file, such as a backup, a plan or the data export of another app, Posolog reads it on your device.</p>
+      </section>
 
-<h2>Security</h2>
-<p>Posolog sends your information only over encrypted connections. Your information is protected by the security of your devices and of the place where you keep your sync files. Passphrase encryption adds another layer of protection to your sync files.</p>
+      <section id="dont" aria-labelledby="h-dont">
+        <h2 id="h-dont">What we don’t do</h2>
+        <ul>
+          <li><strong>No servers:</strong> we never receive, store or see your information.</li>
+          <li><strong>No ads.</strong></li>
+          <li><strong>No analytics and no tracking.</strong></li>
+          <li><strong>No third parties:</strong> Posolog shares your information with no one. Your sync files go only to the sync folder you choose.</li>
+          <li><strong>No selling or sharing:</strong> we never sell, rent or share your information.</li>
+        </ul>
+      </section>
 
-<h2>Children</h2>
-<p>Posolog is not directed at children under 13. A parent or carer may use Posolog to manage a child&rsquo;s medications; that information is handled exactly as described in this policy, on your devices and in the sync folder you choose.</p>
+      <section id="delete" aria-labelledby="h-delete">
+        <h2 id="h-delete">Deleting your information</h2>
+        <p>You can delete everything at any time:</p>
+        <ol>
+          <li><strong>In the app:</strong> go to More &gt; Delete all data. This deletes from that device every medicine, dose, plan, course, event, check-up, stock entry, prescription, health log entry, appointment, contact, profile and attachment, and Posolog’s settings. It also stops sync and reminders and removes Posolog’s access to your Google Drive. If you choose, it also deletes your sync files: it moves the Posolog folder in your Google Drive to the trash, or deletes the Posolog folder in your own folder or on your server. Do this on each of your devices, since each one keeps its own copy.</li>
+          <li><strong>On your devices:</strong> uninstalling Posolog from a phone, tablet or watch also deletes everything Posolog stored on that device.</li>
+          <li><strong>In Google Drive:</strong> delete the “Posolog” folder from your Google Drive. Deleted files go to your Drive trash, which Google empties after 30 days; empty it yourself to remove them right away.</li>
+          <li><strong>Posolog’s access to your Google account:</strong> go to <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> (or Google Account &gt; Security &gt; Third-party connections), choose Posolog and remove its access.</li>
+        </ol>
+        <p>We hold no copy of your information, so there is nothing for us to delete on our side.</p>
+      </section>
 
-<h2>Changes to this policy</h2>
-<p>If we update this policy, we will post the new version on this page and change the date at the top.</p>
+      <section id="security" aria-labelledby="h-security">
+        <h2 id="h-security">Security</h2>
+        <p>Posolog sends your information only over encrypted connections. Your information is protected by the security of your devices and of the place where you keep your sync files. Passphrase encryption adds another layer of protection to your sync files.</p>
+        <p>On your phone, you can also lock Posolog with your fingerprint, your face or your device PIN, block screenshots of the app, and show it on your home screen under a neutral name and icon.</p>
+      </section>
 
-<h2>Contact</h2>
-<p>Questions about this policy or about Posolog? Contact us on our <a href="https://github.com/ychk99/ychk99.github.io/issues">support page on GitHub</a>. Messages there are public, so please don&rsquo;t include personal or health information.</p>
+      <section id="children" aria-labelledby="h-children">
+        <h2 id="h-children">Children</h2>
+        <p>Posolog is not directed at children under 13. A parent or carer may use Posolog to manage a child’s medications; that information is handled exactly as described in this policy, on your devices and in the sync folder you choose.</p>
+      </section>
+
+      <section id="changes" aria-labelledby="h-changes">
+        <h2 id="h-changes">Changes to this policy</h2>
+        <p>If we update this policy, we will post the new version on this page and change the date at the top.</p>
+      </section>
+
+      <section id="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact</h2>
+        <p>Questions about this policy or about Posolog? Contact us on our <a href="https://github.com/ychk99/ychk99.github.io/issues">support page on GitHub</a>. Messages there are public, so please don’t include personal or health information.</p>
+      </section>
+    </div>
+  </div>
 </main>
-<footer>
-<p>Posolog is made by ychk. &middot; <a href="../">Posolog home</a> &middot; <a href="https://github.com/ychk99/ychk99.github.io/issues">Contact</a></p>
-<p>&copy; 2026 ychk</p>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="maker"><b>Posolog</b> is made by Y’s ideas.</p>
+    <ul>
+      <li><a href="../">Posolog home</a></li>
+      <li><a href="https://github.com/ychk99/ychk99.github.io/issues">Support</a></li>
+      <li><a href="../../">Y’s ideas</a></li>
+    </ul>
+    <small>© 2026 Y’s ideas</small>
+  </div>
 </footer>
-</div>
 </body>
 </html>

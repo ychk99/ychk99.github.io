@@ -4,81 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Posolog: medication tracker for Android</title>
-<meta name="description" content="Posolog reminds you to take your medications, logs your doses, tracks your stock and keeps your prescriptions, health log and appointments together on your phone, tablet and watch.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b7a6b'/%3E%3Cg transform='rotate(-45 20 20)' fill='%23fff'%3E%3Cpath d='M14 14h6v12h-6a6 6 0 0 1 0-12z'/%3E%3Cpath d='M20 14h6a6 6 0 0 1 0 12h-6z' fill-opacity='.55'/%3E%3C/g%3E%3C/svg%3E">
-<style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1b2330;--muted:#5a6474;--accent:#0b7a6b;--on-accent:#fff;--soft:#e4f3f0;--border:#e1e5ea;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1217;--card:#161c23;--text:#e6e9ef;--muted:#9ba5b3;--accent:#4cc9b0;--on-accent:#0e1217;--soft:#15302b;--border:#27303a}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--accent);text-underline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:24px 0 0}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:19px}
-.logo{width:36px;height:36px;flex:none}
-h1{font-size:clamp(30px,7vw,44px);line-height:1.15;letter-spacing:-.02em;margin:40px 0 14px}
-h2{font-size:21px;line-height:1.3;margin:44px 0 10px}
-h3{font-size:16px;margin:0 0 4px}
-p{margin:0 0 14px}
-.lead{font-size:18px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
-.tags li{background:var(--soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.checks{padding:0;list-style:none}
-.checks li{position:relative;padding-left:28px;margin:0 0 8px}
-.checks li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
-.button{display:inline-block;margin-top:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px}
-footer{margin:64px 0 0;padding:20px 0 36px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
-footer p{margin:0 0 6px}
-footer a{color:var(--muted)}
-</style>
+<meta name="theme-color" content="#f2f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)">
+<title>Posolog: medication reminders for Android and Wear OS</title>
+<meta name="description" content="Posolog reminds you of each dose, records what you take, counts what is left in each box and keeps your prescriptions, health log and appointments together, on your Android phone, tablet and Wear OS watch.">
+<link rel="canonical" href="https://ychk99.github.io/posolog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Posolog">
+<meta property="og:title" content="Posolog: your medications, organised">
+<meta property="og:description" content="Medication reminders and records for Android phones, tablets and Wear OS watches. No account, no ads, no tracking.">
+<meta property="og:url" content="https://ychk99.github.io/posolog/">
+<meta property="og:image" content="https://ychk99.github.io/assets/posolog-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Posolog: your medications, organised">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/posolog-icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-<a class="brand" href="./"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><g transform="rotate(-45 20 20)" fill="var(--on-accent)"><path d="M14 14h6v12h-6a6 6 0 0 1 0-12z"/><path d="M20 14h6a6 6 0 0 1 0 12h-6z" fill-opacity=".55"/></g></svg>Posolog</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="app-icon" viewBox="18 18 72 72">
+      <rect x="18" y="18" width="72" height="72" rx="18" fill="var(--icon-tile, #00796b)"/>
+      <g transform="rotate(-45 54 54)">
+        <path d="M37 43h17v22H37a11 11 0 0 1 0-22z" fill="var(--icon-a, #fff)"/>
+        <path d="M54 43h17a11 11 0 0 1 0 22H54z" fill="var(--icon-b, #b2dfdb)"/>
+      </g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M9 6.6 9.6 3h4.8l.6 3.6M9 17.4l.6 3.6h4.8l.6-3.6M12 9.5V12l1.6 1"/></g></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 12 12)"><rect x="3.5" y="8.25" width="17" height="7.5" rx="3.75"/><path d="M12 8.25v7.5"/></g></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.3l8.4 4.5"/></g></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/></g><g fill="currentColor"><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><rect x="13.5" y="13.5" width="2" height="2" rx=".4"/></g></symbol>
+    <symbol id="i-rx" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h5"/></g></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5v-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8.5 10h7M8.5 13.5h7M8.5 17h4"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12.5h2.2l1.3-2.3 2 4.6 1.3-2.3h2.2"/></g></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.6" r="2.4"/><path d="M15.6 14.3a4.6 4.6 0 0 1 4.9 5.2"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16a2.8 2.8 0 0 1 5.4 0M14 10h4M14 13.5h4"/></g></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="16" height="7" rx="1.6"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.5h9.8a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 9.7a4.4 4.4 0 0 0 .2 8.8z"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.6"/><rect x="4" y="13" width="16" height="7" rx="1.6"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></g></symbol>
+    <symbol id="p-tablet" viewBox="0 0 26 26"><circle cx="13" cy="13" r="8.5" fill="#f2c14e"/><path d="M8.6 13h8.8" stroke="#c99a2e" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="p-capsule" viewBox="0 0 26 26"><g transform="rotate(-40 13 13)"><path d="M4.5 13A4.5 4.5 0 0 1 9 8.5h4v9H9A4.5 4.5 0 0 1 4.5 13z" fill="#cf5a4e"/><path d="M13 8.5h4a4.5 4.5 0 0 1 0 9h-4z" fill="#f3d8d3"/></g></symbol>
+    <symbol id="p-drop" viewBox="0 0 26 26"><path d="M13 4.2c3.7 4.5 5.7 7.8 5.7 10.6a5.7 5.7 0 0 1-11.4 0c0-2.8 2-6.1 5.7-10.6z" fill="#4aa3df"/></symbol>
+    <symbol id="p-oval" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="9" ry="6" fill="#ffffff" stroke="#b9c8c4" stroke-width="1.2"/><path d="M13 7.6v10.8" stroke="#d3dedb" stroke-width="1.1"/></symbol>
+    <symbol id="p-inhaler" viewBox="0 0 26 26"><path d="M10 4.5h5a2 2 0 0 1 2 2V15H8V6.5a2 2 0 0 1 2-2z" fill="#8d6bd6"/><path d="M6.5 15h13v3.5a2.5 2.5 0 0 1-2.5 2.5H9a2.5 2.5 0 0 1-2.5-2.5z" fill="#bba8ee"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Posolog home"><svg class="app-icon" aria-hidden="true"><use href="#app-icon"/></svg>Posolog</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li class="opt"><a href="#watch">Watch</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main>
-<h1>Your medications, organised.</h1>
-<p class="lead">Posolog is a medication tracker for Android. It reminds you when a dose is due, records what you have taken, tracks how much is left in each box and keeps your prescriptions, health log and appointments in one place.</p>
-<ul class="tags"><li>Phone</li><li>Tablet</li><li>Wear OS watch</li></ul>
 
-<h2>Everything in one place</h2>
-<ul class="grid">
-<li class="card"><h3>Reminders</h3><p>A reminder for every dose, at the time you choose.</p></li>
-<li class="card"><h3>Dose log</h3><p>Mark each dose as taken and look back at your history.</p></li>
-<li class="card"><h3>Stock per box</h3><p>See how much is left in each box and know when to restock.</p></li>
-<li class="card"><h3>Prescriptions</h3><p>Keep your French prescriptions (ordonnances) with your treatments.</p></li>
-<li class="card"><h3>Health log</h3><p>Write down how you feel and keep a day-by-day record of your health.</p></li>
-<li class="card"><h3>Appointments</h3><p>Keep track of your upcoming medical appointments.</p></li>
-<li class="card"><h3>Exports</h3><p>Export your information whenever you need it, for yourself or your doctor.</p></li>
-<li class="card"><h3>Sync</h3><p>Your phone, tablet and watch share the same up-to-date information.</p></li>
-<li class="card"><h3>Watch app</h3><p>Your doses at a glance on your Wear OS watch.</p></li>
-</ul>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Your medications, organised.</h1>
+        <p class="lead">Posolog reminds you when each dose is due, records what you take and counts what is left in each box. It runs on Android phones and tablets, with a companion app for Wear&nbsp;OS watches.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#features">See what Posolog does</a>
+          <a class="btn btn-quiet" href="privacy/">Read the privacy policy</a>
+        </div>
+        <ul class="platforms" aria-label="Devices">
+          <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Phone</li>
+          <li><svg aria-hidden="true"><use href="#i-tablet"/></svg>Tablet</li>
+          <li><svg aria-hidden="true"><use href="#i-watch"/></svg>Wear&nbsp;OS watch</li>
+        </ul>
+      </div>
 
-<h2>On your phone, tablet and watch</h2>
-<p>Posolog works on Android phones and tablets, with a companion app for Wear OS watches. A change you make on one device shows up on your other devices.</p>
+      <div class="stage" role="img" aria-label="Posolog on a phone, showing today’s doses by time of day, and on a watch, showing the dose that is due now">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="ui-status"><span>12:31</span><span class="cam"></span><span class="bars"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span></div>
+            <div class="ui-head">
+              <p class="ui-title">Today</p>
+              <p class="ui-summary">2 of 5 doses taken</p>
+              <div class="ui-meter"><span></span></div>
+            </div>
+            <div class="ui-slot" style="--slot: var(--morning)">
+              <p class="ui-slot-label">Morning <time>08:00</time></p>
+              <div class="ui-dose is-taken"><svg><use href="#p-tablet"/></svg><p><b>Vitamin D</b><small>1 tablet</small></p><span class="ui-state"><svg><use href="#i-check"/></svg>08:04</span></div>
+              <div class="ui-dose is-taken"><svg><use href="#p-capsule"/></svg><p><b>Iron</b><small>1 capsule</small></p><span class="ui-state"><svg><use href="#i-check"/></svg>08:04</span></div>
+            </div>
+            <div class="ui-slot" style="--slot: var(--noon)">
+              <p class="ui-slot-label">Noon <time>12:30</time></p>
+              <div class="ui-dose is-due"><svg><use href="#p-drop"/></svg><p><b>Eye drops</b><small>1 drop in each eye</small></p><span class="ui-due">Due now</span>
+                <div class="ui-actions"><span>Take</span><span>Snooze</span><span>Skip</span></div>
+              </div>
+            </div>
+            <div class="ui-slot" style="--slot: var(--evening)">
+              <p class="ui-slot-label">Evening <time>19:00</time></p>
+              <div class="ui-dose"><svg><use href="#p-oval"/></svg><p><b>Magnesium</b><small>2 tablets, with food</small></p><span></span></div>
+            </div>
+            <div class="ui-slot" style="--slot: var(--bedtime)">
+              <p class="ui-slot-label">Bedtime <time>22:00</time></p>
+              <div class="ui-dose"><svg><use href="#p-inhaler"/></svg><p><b>Inhaler</b><small>2 puffs</small></p><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="watch" aria-hidden="true">
+          <div class="watch-face">
+            <span class="tile-head">Due now</span>
+            <span class="tile-time">12:30</span>
+            <span class="tile-name">Eye drops</span>
+            <span class="tile-amt">1 drop</span>
+            <span class="tile-btn">Take</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<h2>Synced through a folder you own</h2>
-<p>Sync uses the Google account you already have. Posolog saves its sync files in a folder named &ldquo;Posolog&rdquo; in your own Google Drive, and your devices read them from there. Posolog can see only the files it creates, never the rest of your Drive. You can also sync through a folder of a cloud drive app or through your own WebDAV server, over an encrypted connection. For extra protection, you can encrypt your sync files with a passphrase that only you know.</p>
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">What Posolog does</h2>
+        <p>Add your medicines and when you take them. Posolog reminds you of each dose and keeps a record of what you take, for you and for anyone you look after.</p>
+      </div>
 
-<h2>Privacy in brief</h2>
-<ul class="checks">
-<li>Your information is on your devices and in the sync folder you choose, nowhere else.</li>
-<li>No servers: your information is never sent to us.</li>
-<li>No ads, no analytics, no tracking.</li>
-<li>No account to create, and nothing is ever sold or shared.</li>
-</ul>
-<p><a class="button" href="privacy/">Read the privacy policy</a></p>
+      <div class="lead-feature">
+        <div class="copy">
+          <h3>A reminder for every dose</h3>
+          <p>Schedule a medicine for every day, chosen days, every few days, once a month, in cycles or every few hours. When a dose is due, Posolog reminds you, and you can take, snooze or skip it straight from the notification.</p>
+          <ul class="day" aria-label="Ready-made dose times">
+            <li style="--slot: var(--morning)">Morning <time>08:00</time></li>
+            <li style="--slot: var(--noon)">Noon <time>12:30</time></li>
+            <li style="--slot: var(--evening)">Evening <time>19:00</time></li>
+            <li style="--slot: var(--bedtime)">Bedtime <time>22:00</time></li>
+          </ul>
+          <p class="day-note">Four ready-made dose times that you can change. Any other time works too.</p>
+          <ul class="ticks">
+            <li>One reminder per dose, or a few repeats if you want a second nudge.</li>
+            <li>Doses due at the same moment alert you once.</li>
+            <li>A full-screen alarm for the medicines you must not miss.</li>
+            <li>Later reminders on the days you sleep in.</li>
+            <li>You choose which of your devices remind you.</li>
+          </ul>
+        </div>
+        <div class="notifs">
+          <div class="notif" aria-hidden="true">
+            <svg class="app-icon"><use href="#app-icon"/></svg>
+            <span class="n-app">Posolog</span><span class="n-when">now</span>
+            <span class="n-title">Eye drops</span>
+            <span class="n-text">1 drop in each eye, 12:30</span>
+            <span class="n-actions"><span>Take</span><span>Snooze 10 min</span><span>Skip</span></span>
+          </div>
+          <p class="notif-caption">A reminder shows the medicine, the amount and the time.</p>
+          <div class="notif is-discreet" aria-hidden="true" style="--icon-tile:#56635f; --icon-b:#cfd8d6">
+            <svg class="app-icon"><use href="#app-icon"/></svg>
+            <span class="n-app">Posolog</span><span class="n-when">now</span>
+            <span class="n-title">Reminder</span>
+            <span class="n-text">1 drop in each eye, 12:30</span>
+            <span class="n-actions"><span>Take</span><span>Snooze 10 min</span><span>Skip</span></span>
+          </div>
+          <p class="notif-caption">Discreet reminders leave out the name, on your phone, your watch and your home screen.</p>
+        </div>
+      </div>
+
+      <div class="lead-feature flip">
+        <div class="copy">
+          <h3>Plans for any way of taking a medicine</h3>
+          <p>Some medicines are taken around an event, in short courses or only when needed. Set up a plan from what your prescriber, your pharmacist or the leaflet says, and Posolog follows it: it reminds you of each dose and records what you take.</p>
+          <ul class="ticks">
+            <li>Doses before or after an event you log, such as a trip or a treatment session.</li>
+            <li>Courses you start yourself, such as a short course with a double first dose.</li>
+            <li>Medicines taken when needed, within the limits you set.</li>
+            <li>Check-ups every few months, with their tests and a reminder when one is due.</li>
+            <li>Your own note on what to do if a dose is missed, shown when it happens.</li>
+            <li>Ten examples to start from, and plans you can share as a file. A shared plan never includes your doses or your events.</li>
+          </ul>
+        </div>
+        <div class="steps-wrap">
+          <ol class="steps" aria-label="The six steps of a new plan">
+            <li><b>Medicine</b><span>Choose the medicine the plan is for.</span></li>
+            <li><b>When</b><span>Before or after an event, in a course you start, when needed or on a regular schedule.</span></li>
+            <li><b>Doses</b><span>One or more steps, each with an amount, a rhythm and a length.</span></li>
+            <li><b>Limits and timing</b><span>At most so many doses in 7 days, a minimum time between two doses, and when a dose counts as late or missed.</span></li>
+            <li><b>Notes and privacy</b><span>Your note for a missed dose, check-ups and discreet reminders.</span></li>
+            <li><b>Review</b><span>Preview the coming doses and check every amount, time and limit against your prescription or the leaflet.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="index">
+        <div class="index-group">
+          <h3>Medicines and stock</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-pill"/></svg><div><h4>Any kind of medicine</h4><p>Tablets, capsules, drops, inhalers, injections, patches and more, each with the colour and shape of the real thing, and your own units if you need them.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-box"/></svg><div><h4>Stock for every box</h4><p>See what is left in each box, with its batch number and expiry date. Posolog counts down as you take your doses and warns you before you run low or a box expires.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-scan"/></svg><div><h4>Scan the box</h4><p>Scan the square code on a medicine box to fill in its batch number and expiry date. Medicines sold in France are recognised by name.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-widget"/></svg><div><h4>Home screen widget</h4><p>Your next doses at a glance, without opening the app.</p></div></li>
+          </ul>
+        </div>
+        <div class="index-group">
+          <h3>Prescriptions and care</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-rx"/></svg><div><h4>Prescriptions</h4><p>Keep each prescription with its photos or PDF, its renewals and each time it is dispensed, and get a reminder before it runs out.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-order"/></svg><div><h4>Pharmacy order</h4><p>Make a list of the medicines you need for the days ahead, ready to copy or share with your pharmacy.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-calendar"/></svg><div><h4>Appointments</h4><p>Reminders before each appointment, the questions you want to ask, and your doctors and pharmacies at hand.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-card"/></svg><div><h4>Emergency card</h4><p>Allergies, blood type, conditions, current medicines and emergency contacts on one screen, with the emergency number one tap away.</p></div></li>
+          </ul>
+        </div>
+        <div class="index-group">
+          <h3>Your record</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-chart"/></svg><div><h4>History and statistics</h4><p>Look back at every dose you took, skipped or missed, see a calendar of your days and follow your treatments on a timeline.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-heart"/></svg><div><h4>Health log</h4><p>Note your blood pressure, weight, blood glucose, temperature, pain and more, with a journal for symptoms, side effects and mood.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-export"/></svg><div><h4>Reports and backups</h4><p>Create a report for your doctor or a weekly plan as a PDF, export your history as spreadsheets and save a full backup in one file.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-people"/></svg><div><h4>Profiles for family and pets</h4><p>A profile of their own, with its own medicines and record, for each person you look after and for your pets.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="watch" aria-labelledby="watch-title">
+    <div class="wrap band-grid">
+      <div>
+        <div class="section-head">
+          <h2 id="watch-title">Your next dose, on your wrist</h2>
+          <p>The Posolog watch app lists today’s doses, starting with the next one.</p>
+        </div>
+        <ul class="ticks">
+          <li>Take, snooze or skip a dose from your watch.</li>
+          <li>Log a dose of a medicine you take when needed, with a warning before you go over your limit.</li>
+          <li>Add the Next dose tile, or show the time of your next dose on your watch face.</li>
+          <li>Away from your phone? What you do on your watch reaches your phone once it is back in range.</li>
+        </ul>
+      </div>
+      <div class="wrist" aria-hidden="true">
+        <div class="strap">
+          <div class="watch">
+            <div class="watch-face">
+              <span class="tile-head">Next dose</span>
+              <span class="tile-time">19:00</span>
+              <span class="tile-name">Magnesium</span>
+              <span class="tile-amt">2 tablets</span>
+              <span class="tile-btn">Take</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="privacy-title">Your information is on your devices</h2>
+        <p>Posolog has no servers and no account to create. If you sync, your devices share your information through a folder that you choose.</p>
+      </div>
+      <div class="privacy-grid">
+        <div class="panel">
+          <h3>Sync through a folder you own</h3>
+          <p>Each device saves its own sync file in your folder and brings in the changes from your other devices.</p>
+          <ul class="choices">
+            <li><span class="ico"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>Google Drive</b><span>A Posolog folder in your own Drive. Posolog can open only the files it creates.</span></div></li>
+            <li><span class="ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><div><b>A folder of your own</b><span>Any folder that your cloud storage app keeps in sync.</span></div></li>
+            <li><span class="ico"><svg aria-hidden="true"><use href="#i-server"/></svg></span><div><b>Your own server</b><span>A WebDAV server, over an encrypted connection.</span></div></li>
+          </ul>
+          <p class="note">Add a passphrase to encrypt your sync files and backups. Only you know it, so keep it somewhere safe.</p>
+        </div>
+        <div class="panel">
+          <h3>Private on your phone</h3>
+          <ul class="ticks">
+            <li>Lock Posolog with your fingerprint, your face or your device PIN.</li>
+            <li>Block screenshots of the app.</li>
+            <li>Show the app on your home screen as “Daily”, with a plain icon.</li>
+            <li>Hide medicine names in notifications, or make the reminders of a plan discreet.</li>
+          </ul>
+        </div>
+        <div class="panel is-brand wide">
+          <h3>Privacy in brief</h3>
+          <ul class="ticks">
+            <li>Your information is on your devices and in the sync folder you choose, nowhere else.</li>
+            <li>No servers: your information is never sent to us.</li>
+            <li>No ads, no analytics, no tracking.</li>
+            <li>No account to create, and nothing is ever sold or shared.</li>
+          </ul>
+          <div class="actions"><a class="btn btn-primary" href="privacy/">Read the privacy policy</a></div>
+        </div>
+      </div>
+
+      <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span><b>Posolog is not a medical device.</b> It helps you keep track of your medicines and reminds you to take them. It does not give medical advice: always follow the instructions of your prescriber and your pharmacist.</span></p>
+    </div>
+  </section>
 </main>
-<footer>
-<p>Posolog is made by ychk. &middot; <a href="privacy/">Privacy policy</a> &middot; <a href="https://github.com/ychk99/ychk99.github.io/issues">Contact</a></p>
-<p>&copy; 2026 ychk</p>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="maker"><b>Posolog</b> is made by Y’s ideas. It needs Android 8 or later, and Wear&nbsp;OS 3 or later for the watch app.</p>
+    <ul>
+      <li><a href="privacy/">Privacy policy</a></li>
+      <li><a href="https://github.com/ychk99/ychk99.github.io/issues">Support</a></li>
+      <li><a href="../">Y’s ideas</a></li>
+    </ul>
+    <small>Support requests are posted on a public page on GitHub, so please leave out personal and health details. © 2026 Y’s ideas</small>
+  </div>
 </footer>
-</div>
 </body>
 </html>
